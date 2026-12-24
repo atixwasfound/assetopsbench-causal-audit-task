@@ -1,0 +1,107 @@
+{
+  "causal_graph_version": "v1.0.0",
+  "asset_id": "hyd_1",
+  "full_evidence": {
+    "window": [
+      "2022-09-01T00:00:00",
+      "2022-09-10T00:00:00"
+    ],
+    "evidence_sufficiency": "sufficient",
+    "ps1_minus_ps2_mean_bar": 35.904,
+    "root_cause": {
+      "label": "seal_leakage",
+      "failure_code": "FC004",
+      "rationale": "Coordinated drops across PS2, FS1, and SE with secondary TS1 rise confirm a real hydraulic component fault."
+    },
+    "downstream_symptom": {
+      "labels": [
+        "PS2_Pressure_bar_100Hz_drop",
+        "FS1_VolumeFlow_l_per_min_10Hz_drop",
+        "SE_EfficiencyFactor_percent_1Hz_drop",
+        "TS1_Temperature_C_1Hz_rise"
+      ],
+      "rationale": "Observed downstream hydraulic symptoms driven by seal_leakage; distinct from both root cause and PS1 sensor bias."
+    },
+    "faulty_sensor": {
+      "sensor": "PS1_Pressure_bar_100Hz",
+      "failure_code": "FC008",
+      "rationale": "PS1 - PS2 mean is 35.904 bar (baseline 50.904 bar), well outside nominal tolerance band [49.105, 53.105] bar."
+    },
+    "competing_hypotheses": [
+      {
+        "hypothesis": "seal_leakage + bias_PS1",
+        "status": "supported",
+        "rationale": "Explains both coordinated downstream drops and the PS1-PS2 residual violation."
+      },
+      {
+        "hypothesis": "seal_leakage",
+        "status": "refuted",
+        "rationale": "Alone cannot explain the -15 bar excess drop in PS1 relative to PS2."
+      },
+      {
+        "hypothesis": "bias_PS1",
+        "status": "refuted",
+        "rationale": "Alone cannot explain concurrent drops in PS2, FS1, and SE or the TS1 rise."
+      },
+      {
+        "hypothesis": "impeller_wear",
+        "status": "lower_confidence",
+        "rationale": "Alternative pump fault from catalog; lower confidence than seal_leakage under v1.0.0 DAG."
+      }
+    ],
+    "uncertainty": {
+      "uncertainty_level": "moderate",
+      "is_calibrated_probability": false,
+      "notes": "Moderate uncertainty because impeller_wear remains a lower-confidence confounder."
+    }
+  },
+  "missing_evidence_control": {
+    "window": [
+      "2022-10-01T00:00:00",
+      "2022-10-10T00:00:00"
+    ],
+    "evidence_sufficiency": "insufficient",
+    "observed_sensors": [
+      "PS1_Pressure_bar_100Hz"
+    ],
+    "missing_sensors": [
+      "PS2_Pressure_bar_100Hz",
+      "FS1_VolumeFlow_l_per_min_10Hz",
+      "SE_EfficiencyFactor_percent_1Hz",
+      "TS1_Temperature_C_1Hz"
+    ],
+    "root_cause": {
+      "label": "inconclusive",
+      "failure_code": null,
+      "rationale": "Without PS2, FS1, SE, or TS1 coverage, a real seal_leakage fault cannot be separated from a PS1 sensor bias."
+    },
+    "downstream_symptom": {
+      "labels": [
+        "unobservable"
+      ],
+      "rationale": "All independent downstream sensor channels have 0% coverage in this window."
+    },
+    "faulty_sensor": {
+      "sensor": "inconclusive",
+      "failure_code": null,
+      "rationale": "PS1 is anomalous, but bias_PS1 cannot be distinguished from a true pressure drop without PS2."
+    },
+    "competing_hypotheses": [
+      {
+        "hypothesis": "seal_leakage",
+        "status": "open",
+        "rationale": "Cannot be ruled out without PS2, FS1, and SE observations."
+      },
+      {
+        "hypothesis": "bias_PS1",
+        "status": "open",
+        "rationale": "Cannot be ruled out without PS2 to check the PS1-PS2 residual invariant."
+      }
+    ],
+    "uncertainty": {
+      "uncertainty_level": "high",
+      "is_calibrated_probability": false,
+      "notes": "Unidentifiable under missing-evidence control; not a calibrated probability."
+    }
+  }
+}

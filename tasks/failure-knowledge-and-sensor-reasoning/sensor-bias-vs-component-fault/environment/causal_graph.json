@@ -1,0 +1,71 @@
+{
+  "causal_graph_version": "v1.0.0",
+  "graph_id": "hyd_1_seal_leakage_vs_ps1_bias",
+  "asset": {
+    "asset_id": "hyd_1",
+    "asset_type": "HYDRAULIC_PUMP",
+    "fmsr_class": "pump",
+    "site_id": "MAIN",
+    "org_id": "RIVPLANT",
+    "description": "Hydraulic pump condition-monitoring rig"
+  },
+  "units": {
+    "PS1_Pressure_bar_100Hz": "bar",
+    "PS2_Pressure_bar_100Hz": "bar",
+    "FS1_VolumeFlow_l_per_min_10Hz": "L/min",
+    "SE_EfficiencyFactor_percent_1Hz": "%",
+    "TS1_Temperature_C_1Hz": "degC"
+  },
+  "nodes": [
+    {"id": "seal_leakage", "role": "component_fault", "failure_code": "FC004", "source": "AssetOpsBench fmea/failure_modes_sample.json"},
+    {"id": "impeller_wear", "role": "confounder_component_fault", "failure_code": null, "source": "AssetOpsBench fmea/failure_modes_sample.json"},
+    {"id": "bias_PS1", "role": "sensor_fault", "failure_code": "FC008", "target_sensor": "PS1_Pressure_bar_100Hz", "source": "AssetOpsBench failure_code/failure_code_sample.csv"},
+    {"id": "P_discharge_true", "role": "latent_physical_state", "unit": "bar"},
+    {"id": "PS1_Pressure_bar_100Hz", "role": "observed_sensor", "unit": "bar"},
+    {"id": "PS2_Pressure_bar_100Hz", "role": "downstream_sensor", "unit": "bar"},
+    {"id": "FS1_VolumeFlow_l_per_min_10Hz", "role": "downstream_sensor", "unit": "L/min"},
+    {"id": "SE_EfficiencyFactor_percent_1Hz", "role": "downstream_sensor", "unit": "%"},
+    {"id": "TS1_Temperature_C_1Hz", "role": "secondary_downstream_sensor", "unit": "degC"}
+  ],
+  "edges": [
+    {"from": "seal_leakage", "to": "P_discharge_true", "sign": "-", "mechanism": "Internal seal leakage reduces true pump discharge pressure"},
+    {"from": "seal_leakage", "to": "FS1_VolumeFlow_l_per_min_10Hz", "sign": "-", "mechanism": "Internal bypass reduces delivered volumetric flow"},
+    {"from": "seal_leakage", "to": "SE_EfficiencyFactor_percent_1Hz", "sign": "-", "mechanism": "Hydraulic loss reduces efficiency factor"},
+    {"from": "impeller_wear", "to": "P_discharge_true", "sign": "-", "mechanism": "Alternative pump fault causing reduced head"},
+    {"from": "impeller_wear", "to": "FS1_VolumeFlow_l_per_min_10Hz", "sign": "-", "mechanism": "Alternative pump fault causing reduced flow"},
+    {"from": "impeller_wear", "to": "SE_EfficiencyFactor_percent_1Hz", "sign": "-", "mechanism": "Alternative pump fault causing efficiency loss"},
+    {"from": "P_discharge_true", "to": "PS2_Pressure_bar_100Hz", "sign": "+", "mechanism": "Downstream line pressure tracks true discharge pressure"},
+    {"from": "P_discharge_true", "to": "PS1_Pressure_bar_100Hz", "sign": "+", "mechanism": "Pump outlet sensor measures true discharge pressure"},
+    {"from": "bias_PS1", "to": "PS1_Pressure_bar_100Hz", "sign": "+", "mechanism": "Additive sensor offset/drift corrupts PS1 reading without altering physical loop"},
+    {"from": "SE_EfficiencyFactor_percent_1Hz", "to": "TS1_Temperature_C_1Hz", "sign": "-", "mechanism": "Lower efficiency increases heat dissipation and fluid temperature"}
+  ],
+  "baseline_invariants": {
+    "source_file": "AssetOpsBench src/couchdb/scenarios_data/shared/iot/hydraulic_pump_1.json",
+    "source_record_count": 2205,
+    "source_date_range": ["2022-07-01", "2028-07-13"],
+    "ps1_minus_ps2_bar": {
+      "all_cycles_mean": 51.105,
+      "all_cycles_stdev": 0.550,
+      "all_cycles_min": 49.334,
+      "all_cycles_max": 52.290,
+      "early_30_cycles_mean": 50.899,
+      "early_30_cycles_stdev": 0.147,
+      "early_30_cycles_min": 50.716,
+      "early_30_cycles_max": 51.248,
+      "nominal_tolerance_band": [49.105, 53.105],
+      "tolerance_note": "all_cycles_mean +/- 2.0 bar (~3.6 sigma over all 2205 cycles; ~13.6 sigma over early 30 nominal cycles)"
+    },
+    "early_30_cycles_sensor_means": {
+      "PS1_Pressure_bar_100Hz": {"mean": 159.100, "stdev": 0.755},
+      "PS2_Pressure_bar_100Hz": {"mean": 108.201, "stdev": 0.612},
+      "FS1_VolumeFlow_l_per_min_10Hz": {"mean": 6.664, "stdev": 0.027},
+      "SE_EfficiencyFactor_percent_1Hz": {"mean": 59.863, "stdev": 0.326},
+      "TS1_Temperature_C_1Hz": {"mean": 45.024, "stdev": 4.179}
+    }
+  },
+  "identifiability_rules": {
+    "component_fault_evidence": "Requires coordinated deviation across independent downstream/physical channels (PS2_Pressure_bar_100Hz, FS1_VolumeFlow_l_per_min_10Hz, SE_EfficiencyFactor_percent_1Hz) consistent with the DAG.",
+    "sensor_bias_evidence": "Requires PS1 - PS2 residual outside nominal_tolerance_band [49.105, 53.105] bar while PS2 is observed.",
+    "missing_evidence_condition": "If PS2_Pressure_bar_100Hz, FS1_VolumeFlow_l_per_min_10Hz, SE_EfficiencyFactor_percent_1Hz, and TS1_Temperature_C_1Hz are missing/null, seal_leakage and bias_PS1 are structurally indistinguishable from PS1 alone; return inconclusive with both hypotheses open and high uncertainty."
+  }
+}

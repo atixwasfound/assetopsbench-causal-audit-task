@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[metadata]
+access = "public"
+approval_issue = 699
+owner = "atix"
+task_family = "Failure knowledge and sensor reasoning"
+asset_classes = ["hydraulic_pump"]
+capabilities = [
+    "sensor-reasoning",
+    "causal-diagnosis",
+    "evidence-verification",
+    "uncertainty-and-abstention",
+]
+data_provenance = "Synthetic diagnostic windows anchored on AssetOpsBench src/couchdb/scenarios_data/shared/iot/hydraulic_pump_1.json baseline statistics (2205 cycles, 2022-07-01 to 2028-07-13), fmea/failure_modes_sample.json, and failure_code/failure_code_sample.csv."
+
+[agent]
+timeout_sec = 600
+
+[environment]
+cpus = 2
+memory_mb = 4096
+build_timeout_sec = 600
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024

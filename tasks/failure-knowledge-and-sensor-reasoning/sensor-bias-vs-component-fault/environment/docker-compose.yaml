@@ -1,0 +1,44 @@
+# Follows AssetOpsBench runtime/isolation/compose.yaml boundary.
+# Standalone mode runs `main` with read-only /app/input data and no external network.
+# When integrated with AssetOpsBench MCP sidecars (iot, fmsr, utilities, wo with AOB_READONLY=1),
+# place them on [agent, database] with couchdb:3.5 on [database] only.
+services:
+  workspace-init:
+    image: python:3.12.8-slim
+    network_mode: none
+    user: "0:0"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    command: ["python", "-c", "import os; os.chmod('/workspace-share', 0o770); os.chown('/workspace-share', 1001, 1001)"]
+    volumes:
+      - exchange:/workspace-share
+
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["sleep", "infinity"]
+    user: "1001:1001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    depends_on:
+      workspace-init:
+        condition: service_completed_successfully
+    networks: [agent]
+    volumes:
+      - exchange:/workspace-share
+      - output:/app/output
+
+networks:
+  agent:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  exchange:
+  output:

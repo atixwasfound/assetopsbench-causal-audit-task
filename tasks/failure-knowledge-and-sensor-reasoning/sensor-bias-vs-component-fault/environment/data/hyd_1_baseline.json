@@ -1,0 +1,12 @@
+[
+  {"asset_id": "hyd_1", "timestamp": "2022-07-01T00:00:00", "PS1_Pressure_bar_100Hz": 159.10, "PS2_Pressure_bar_100Hz": 108.20, "FS1_VolumeFlow_l_per_min_10Hz": 6.66, "SE_EfficiencyFactor_percent_1Hz": 59.86, "TS1_Temperature_C_1Hz": 45.00},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-02T00:00:00", "PS1_Pressure_bar_100Hz": 159.22, "PS2_Pressure_bar_100Hz": 108.28, "FS1_VolumeFlow_l_per_min_10Hz": 6.67, "SE_EfficiencyFactor_percent_1Hz": 59.95, "TS1_Temperature_C_1Hz": 45.10},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-03T00:00:00", "PS1_Pressure_bar_100Hz": 158.98, "PS2_Pressure_bar_100Hz": 108.11, "FS1_VolumeFlow_l_per_min_10Hz": 6.65, "SE_EfficiencyFactor_percent_1Hz": 59.78, "TS1_Temperature_C_1Hz": 44.92},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-04T00:00:00", "PS1_Pressure_bar_100Hz": 159.35, "PS2_Pressure_bar_100Hz": 108.35, "FS1_VolumeFlow_l_per_min_10Hz": 6.68, "SE_EfficiencyFactor_percent_1Hz": 60.02, "TS1_Temperature_C_1Hz": 45.18},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-05T00:00:00", "PS1_Pressure_bar_100Hz": 158.85, "PS2_Pressure_bar_100Hz": 108.02, "FS1_VolumeFlow_l_per_min_10Hz": 6.64, "SE_EfficiencyFactor_percent_1Hz": 59.70, "TS1_Temperature_C_1Hz": 44.85},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-06T00:00:00", "PS1_Pressure_bar_100Hz": 159.14, "PS2_Pressure_bar_100Hz": 108.23, "FS1_VolumeFlow_l_per_min_10Hz": 6.66, "SE_EfficiencyFactor_percent_1Hz": 59.89, "TS1_Temperature_C_1Hz": 45.05},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-07T00:00:00", "PS1_Pressure_bar_100Hz": 159.05, "PS2_Pressure_bar_100Hz": 108.16, "FS1_VolumeFlow_l_per_min_10Hz": 6.65, "SE_EfficiencyFactor_percent_1Hz": 59.81, "TS1_Temperature_C_1Hz": 44.98},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-08T00:00:00", "PS1_Pressure_bar_100Hz": 159.19, "PS2_Pressure_bar_100Hz": 108.26, "FS1_VolumeFlow_l_per_min_10Hz": 6.67, "SE_EfficiencyFactor_percent_1Hz": 59.91, "TS1_Temperature_C_1Hz": 45.08},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-09T00:00:00", "PS1_Pressure_bar_100Hz": 159.01, "PS2_Pressure_bar_100Hz": 108.14, "FS1_VolumeFlow_l_per_min_10Hz": 6.66, "SE_EfficiencyFactor_percent_1Hz": 59.83, "TS1_Temperature_C_1Hz": 44.95},
+  {"asset_id": "hyd_1", "timestamp": "2022-07-10T00:00:00", "PS1_Pressure_bar_100Hz": 159.11, "PS2_Pressure_bar_100Hz": 108.21, "FS1_VolumeFlow_l_per_min_10Hz": 6.66, "SE_EfficiencyFactor_percent_1Hz": 59.88, "TS1_Temperature_C_1Hz": 45.03}
+]

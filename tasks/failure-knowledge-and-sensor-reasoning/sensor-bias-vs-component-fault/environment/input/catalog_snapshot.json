@@ -1,0 +1,31 @@
+{
+  "failure_modes_catalog": [
+    {
+      "asset_class": "pump",
+      "failure_modes": ["seal leakage", "impeller wear"],
+      "source": "AssetOpsBench src/couchdb/scenarios_data/shared/fmea/failure_modes_sample.json",
+      "exhaustive": false
+    }
+  ],
+  "failure_codes": [
+    {"code": "FC004", "description": "fluid leak observed"},
+    {"code": "FC005", "description": "excessive vibration, shaking, or instability"},
+    {"code": "FC006", "description": "overheating or high temperature reading"},
+    {"code": "FC008", "description": "gauge does not operate or is inaccurate"}
+  ],
+  "asset_profile": {
+    "assetnum": "hyd_1",
+    "description": "Hydraulic pump condition-monitoring rig",
+    "siteid": "MAIN",
+    "orgid": "RIVPLANT",
+    "status": "OPERATING",
+    "assettype": "HYDRAULIC_PUMP",
+    "sensors": [
+      "PS1_Pressure_bar_100Hz",
+      "PS2_Pressure_bar_100Hz",
+      "FS1_VolumeFlow_l_per_min_10Hz",
+      "SE_EfficiencyFactor_percent_1Hz",
+      "TS1_Temperature_C_1Hz"
+    ]
+  }
+}
