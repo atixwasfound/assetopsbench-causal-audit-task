@@ -11,9 +11,10 @@ services:
     cap_add: [CHOWN, FOWNER]
     security_opt: ["no-new-privileges:true"]
     read_only: true
-    command: ["python", "-c", "import os; os.chmod('/workspace-share', 0o770); os.chown('/workspace-share', 1001, 1001)"]
+    command: ["python", "-c", "import os; [ (os.chmod(p, 0o770), os.chown(p, 1001, 1001)) for p in ('/workspace-share', '/app/output') ]"]
     volumes:
       - exchange:/workspace-share
+      - output:/app/output 
 
   main:
     build:
@@ -23,8 +24,11 @@ services:
     user: "1001:1001"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    read_only: true
-    tmpfs: [/tmp]
+    # Harbor's `docker compose cp` copies solution/ and logs/agent/ into `main`,
+    # which Docker Engine rejects when rootfs is `read_only: true` even with tmpfs.
+    # /app/input is kept read-only via root ownership and a=rX permissions in Dockerfile.
+    tmpfs:
+      - /tmp
     depends_on:
       workspace-init:
         condition: service_completed_successfully
@@ -42,3 +46,4 @@ networks:
 volumes:
   exchange:
   output:
+
